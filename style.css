@@ -1,0 +1,198 @@
+      /* General Body Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6); /* Gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    margin: 0;
+    color: #333;
+}
+
+/* Container for the App */
+.container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Light border */
+    backdrop-filter: blur(5px); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(5px); /* Safari support */
+}
+
+h1 {
+    color: #4CAF50; /* A pleasant green */
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 2.2em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    margin-bottom: 30px;
+    gap: 10px; /* Space between input and button */
+}
+
+#taskInput {
+    flex-grow: 1; /* Allows input to take up available space */
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none; /* Remove default focus outline */
+    transition: border-color 0.3s ease;
+}
+
+#taskInput:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+#addTaskButton {
+    padding: 12px 25px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#addTaskButton:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+#addTaskButton:active {
+    transform: translateY(0);
+}
+
+/* Task List */
+#taskList {
+    list-style: none; /* Remove bullet points */
+    padding: 0;
+    max-height: 350px; /* Max height for scrollable list */
+    overflow-y: auto; /* Enable vertical scrolling */
+    margin-bottom: 25px;
+    text-align: left; /* Align task text to the left */
+}
+
+#taskList::-webkit-scrollbar {
+    width: 8px;
+}
+
+#taskList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#taskList::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+#taskList::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+#taskList li {
+    background-color: #f9f9f9;
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    word-break: break-word; /* Prevents long words from overflowing */
+}
+
+#taskList li:last-child {
+    margin-bottom: 0;
+}
+
+#taskList li.completed {
+    background-color: #e0ffe0; /* Lighter green for completed tasks */
+    text-decoration: line-through;
+    color: #777;
+    opacity: 0.8;
+}
+
+.task-text {
+    flex-grow: 1; /* Allows text to take available space */
+    cursor: pointer; /* Indicate it's clickable for completion */
+}
+
+.delete-button {
+    background-color: #ff6b6b; /* Red */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Circular button */
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-left: 15px; /* Space from task text */
+}
+
+.delete-button:hover {
+    background-color: #e63946;
+    transform: scale(1.1);
+}
+
+.delete-button:active {
+    transform: scale(1);
+}
+
+/* Footer */
+.footer {
+    margin-top: 30px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 25px;
+        margin: 15px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .input-section {
+        flex-direction: column; /* Stack input and button on small screens */
+        gap: 15px;
+    }
+
+    #addTaskButton {
+        width: 100%; /* Full width button */
+    }
+
+    #taskList li {
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+
+    .delete-button {
+        width: 28px;
+        height: 28px;
+        font-size: 1em;
+    }
+}
